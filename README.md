@@ -3,6 +3,9 @@
 **Roland GR-50 / GR50** guitar synth from 1989 with new code in its program chips. Notes start sooner, a low B in drop B finally
 plays, the sound chips hold our own guitar waves, and an ESP32-S3 inside the case adds a colour screen, Wi-Fi and a phone page.
 
+![Roland GR-50 guitar synth with the Rosetta colour screen in its front panel, lid open](docs/roland-gr-50-rosetta-colour-screen.jpg)
+*The first time the colour screen lit up in the front, still on USB power.*
+
 > **Work in progress, one real unit so far.** Every line below says if it runs on that GR-50 or only on the PC. Keep your original chips.
 
 > **Made by JunkSmithWizard (JSW / [yuyoi](https://github.com/yuyoi)) together with Claude (Anthropic's AI).** JSW: the idea, the
@@ -11,6 +14,9 @@ plays, the sound chips hold our own guitar waves, and an ESP32-S3 inside the cas
 
 **Legal:** no Roland code or ROM data in this repo. You dump your own chips and the tools patch them on your PC. Don't share dumps
 or builds, share this repo.
+
+![Inside the Roland GR-50: Rosetta chips with labels, ESP32-S3, antenna and wiring](docs/roland-gr-50-rosetta-inside.jpg)
+*Inside: our OS, wave and effects chips with their labels, the ESP32-S3 in the middle, the antenna through the back.*
 
 ## Read this first
 
@@ -70,6 +76,15 @@ Same chip as in the PRO-E, so it builds on the [PRO-E repo](https://github.com/y
 ## Colour screen and Wi-Fi
 
 An ESP32-S3 N16R8, a 2.79" 428x142 NV3007 screen and four wires to the board. Wiring: [docs/HARDWARE.md](docs/HARDWARE.md#esp32-wiring).
+
+![The colour screen in the stock window of the GR-50 front panel](docs/gr50-screen-in-stock-window.jpg)
+*It fits the stock window, no milling.*
+
+![Six views of the GR-50 colour screen: patch, effect name, tuner, big patch name, set list](docs/colour-screens.png)
+*The new screen views: string bars, effect names, tuner, big patch name with set list. Drawn on the PC by the `gr50_panel_next` code, not photos.*
+
+![The GR-50 phone page: play, effect, layers and tuner](docs/phone-page.png)
+*The new phone page (`gr50_panel_next`), running against the real OS in the emulator.*
 
 - Install arduino-cli, the ESP32 core and LovyanGFX, then `firmware/gr50_panel/build.ps1 -Port COMx`. Hold BOOT the first time.
 - The panel makes its own Wi-Fi, `GR50`, page at http://192.168.4.1. Your router goes in at `/home`, new firmware at `/update`.

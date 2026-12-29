@@ -28,11 +28,17 @@ IC24, IC25 and IC17 hold the same data as the D-110's chips with the same Roland
 | IC25, IC24 | W27E040 / 27C040 | pin 1 is not connected on the board, the new chip needs it on +5 V: tie pin 1 to pin 32 |
 | IC17 | W27C512 with the 32 KB image twice | nothing to change |
 
+![Which legs to tie together on the two GR-50 wave chips](wave-chips-pin-1.jpg)
+*Pin 1 to pin 32 on both wave chips.*
+
 No sound while the notes still show on the screen: look at IC17 first. Ours was loose in its socket.
 
 ## Full wet mod
 
 Stock, the effect always lies on top of the clean sound. **Cut one leg of R64 and one leg of R60** and a sound with the effect on goes through the effects chip only. No wire needed.
+
+![R60 and R64 on the GR-50 board, with the leg to cut marked](full-wet-mod.jpg)
+*Cut at the red crosses, the end next to the printed names. R59, R61, R62 and R63 stay.*
 
 Measured with a delay: nothing up front (-65 dB), only the echo after 0.35 s. With the effect switched off the sound is clean as before.
 
@@ -49,11 +55,20 @@ The ESP runs on the GR-50's own 5 V and talks over its MIDI lines at 31250 baud.
 | CPU MIDI out: input leg of Q7 | 1 k to GPIO 4, and 2.2 k from GPIO 4 to ground |
 | GPIO 5 | 1N5819, stripe towards the ESP, to the left leg of R19 (the net of IC3 pin 6) |
 
+![5 V and ground for the ESP32 from CN5 on the GR-50 board](wiring-power.jpg)
+*Power: the +5 V pin is the front one at the little triangle, ground is right behind it. Measure before you connect.*
+
+![Both MIDI wires between the GR-50 board and the ESP32-S3](wiring-midi.jpg)
+*The two MIDI wires. The pink crosses are 5 V, stay off them.*
+
 - **The switch on the back must be on MIDI.** On RRC the ESP can listen but not send.
 - Don't send from the back MIDI IN and the phone at the same moment, nothing sorts out two senders.
 - After an answer the GR-50 ignores a question for about 0.15 s.
 
-Screen, SPI: SDA 13, SCL 14, CS 10, DC 11, RST 12, backlight 9. The board fits the stock window without milling. The stock 16x2 may come out, the OS doesn't wait for it.
+Screen, SPI: SDA 13, SCL 14, CS 10, DC 11, RST 12, backlight 9. The screen board fits the stock window without milling. The stock 16x2 may come out, the OS doesn't wait for it.
+
+![The eight wires from the screen to the ESP32-S3](wiring-screen.png)
+*Screen to ESP, eight wires. The screen runs on 3V3. The ESP pin 5V is only for the power from CN5 above.*
 
 ## Memory map
 
