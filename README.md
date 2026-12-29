@@ -20,10 +20,10 @@ or builds, share this repo.
 
 ## It plays a seagull
 
-[![Spectrograms: a real seagull above, the Roland GR-50 playing it below](docs/seagull-roland-gr-50.png)](docs/seagull-roland-gr-50.mp4)
+[![Spectrograms: a real seagull above, the Roland GR-50 playing it below](docs/seagull-roland-gr-50.png)](https://cdn.jsdelivr.net/gh/yuyoi/GR50-Rosetta-OS@main/docs/seagull-roland-gr-50.mp4)
 
 A real GR-50 from 1989, steered over MIDI. No sample of the bird in it: eight voices and 3 KB of data, 67 times less than the sample would take.
-**[Watch and listen](docs/seagull-roland-gr-50.mp4)** · [How it works, and what it means for the D-50, D-10, D-110 and MT-32](docs/SEAGULL.md)
+**[Watch and listen](https://cdn.jsdelivr.net/gh/yuyoi/GR50-Rosetta-OS@main/docs/seagull-roland-gr-50.mp4)** · [How it works, and what it means for the D-50, D-10, D-20, D-110 and MT-32](docs/SEAGULL.md)
 
 ## Read this first
 

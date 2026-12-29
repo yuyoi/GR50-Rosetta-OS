@@ -2,8 +2,8 @@
 
 ![Three spectrograms: a real seagull, the Roland GR-50 playing it, and the GR-50 playing it with saw and square only](seagull-roland-gr-50.png)
 
-**[Watch and listen (12 seconds)](seagull-roland-gr-50.mp4)**: the real bird, then the GR-50, then the GR-50 with saw and square only.
-Or the sound files: [real bird](seagull-real.wav) · [GR-50](seagull-gr-50.wav) · [GR-50, saw and square only](seagull-gr-50-saw-square-only.wav)
+**[Watch and listen (12 seconds)](https://cdn.jsdelivr.net/gh/yuyoi/GR50-Rosetta-OS@main/docs/seagull-roland-gr-50.mp4)**: the real bird, then the GR-50, then the GR-50 with saw and square only.
+Or the sound files: [real bird](https://cdn.jsdelivr.net/gh/yuyoi/GR50-Rosetta-OS@main/docs/seagull-real.wav) · [GR-50](https://cdn.jsdelivr.net/gh/yuyoi/GR50-Rosetta-OS@main/docs/seagull-gr-50.wav) · [GR-50, saw and square only](https://cdn.jsdelivr.net/gh/yuyoi/GR50-Rosetta-OS@main/docs/seagull-gr-50-saw-square-only.wav)
 
 Both GR-50 takes are recordings of the real unit from 1989, not a simulation. No sample of the bird is in it. A PC looks at the recording
 once, picks eight voices, and then steers them over plain MIDI while the notes sound.
@@ -40,15 +40,15 @@ the GR-50 is not the only one that has it:
 |---|---|---|
 | **GR-50** | LA32 | **played, on the real unit** |
 | D-50, D-550 | LA32 | should work, not tried |
-| D-10, D-110 | LA32 | should work, not tried |
-| D-5, D-20 | same generation as the D-10, we have not checked the chip | not tried |
+| D-10, D-20, D-110 | LA32 | should work, not tried |
+| D-5 | same generation as the D-10, we have not checked the chip | not tried |
 | MT-32 | LA32 | should work, not tried |
 | D-70 | a different chip, no LA32 | this method does not carry over as it is |
 
 **Proven: the chip can do it.** Whether each synth's own firmware takes the steering as fast as the GR-50 is still open, and the memory addresses can differ.
-Got a D-110, D-10 or MT-32 and want to be the first? Open an issue.
+Got a D-50, D-110, D-10 or MT-32 and want to be the first? Open an issue.
 
-Chip numbers: GR-50 from its service manual, the others from the notes in [MAME](https://github.com/mamedev/mame)'s drivers.
+Where this comes from: the GR-50's service manual names its chip and calls the sound part "D-10/D-20 section". The others are from the notes in [MAME](https://github.com/mamedev/mame)'s drivers.
 
 ## Good to know
 
