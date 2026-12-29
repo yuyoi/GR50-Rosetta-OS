@@ -3,6 +3,7 @@
 | What | Where it is used | Licence |
 |---|---|---|
 | Guitar-TECHS recordings | `samples/set1`, `sounds/check_wet.npz` | CC BY 4.0, see [samples/CREDITS.txt](samples/CREDITS.txt) |
+| "Gull 1" by avphillips, pdsounds.org ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gull_1.ogg)) | `docs/seagull-*` | public domain |
 | MT-32 reverb interpreter by Sergey V. Mikayev | `tools/fx4_emu.c` is a C version of our Python port of it (`boss_reverb.py` in the PRO-E repo) | LGPL-2.1-or-later, that file too |
 | NV3007 start-up list from [Arduino_GFX](https://github.com/moononournation/Arduino_GFX) | `firmware/*/nv3007_init.inc` | BSD, notice below |
 
