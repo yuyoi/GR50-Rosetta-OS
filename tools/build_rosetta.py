@@ -1,6 +1,6 @@
 """Builds the GR-50 Rosetta OS from your own OS 1.10 (dumps/os_v1.10).   python -I tools/build_rosetta.py
 Only 1.10 (Nov. 30, 1988) works. 1.14 breaks the letters on the screen of the older board type.
-Out: build_rom/gr50_rosetta_A_EVEN.bin + _B_ODD.bin (one per 27C512) and _merged.bin (for tools/emu). Never touches dumps/.
+Out: build_rom/gr50_rosetta_A_EVEN.bin + _B_ODD.bin (one per 27C512) and _merged.bin (for tools/emu). In dumps/ it only adds merged_v1.10.bin (both chips joined, for the emulator) when that is missing.
 
 The CPU sends its own 16x2 text (0.1) and the six string levels (0.2) out of MIDI OUT, so the ESP only has to draw them.
   ESP -> GR-50   FD                        "I'm here, send the whole screen" (a MIDI byte nobody uses)
@@ -124,7 +124,8 @@ def build():
     return stock, bytes(rom), {k: (x.org, len(x.b)) for k, x in zip("HMTREXQNK", (h, m, t, r, e, x, q, n, k))}
 
 if __name__ == "__main__":
-    stock, rom, parts = build(); os.makedirs(OUT, exist_ok=True)
+    stock, rom, parts = build(); os.makedirs(OUT, exist_ok=True); j = os.path.join(D, "os_v1.10", "merged_v1.10.bin")
+    if not os.path.exists(j): open(j, "wb").write(stock)
     for n, x in (("A_EVEN", rom[0::2]), ("B_ODD", rom[1::2]), ("merged", rom)):
         open(os.path.join(OUT, "gr50_rosetta_%s.bin" % n), "wb").write(x); print("%-7s %6d bytes  md5 %s" % (n, len(x), hashlib.md5(x).hexdigest()))
     print("changed bytes:", sum(x != y for x, y in zip(stock, rom)), " code:", {k: "%04x +%d" % v for k, v in parts.items()})
