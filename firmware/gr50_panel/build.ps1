@@ -1,6 +1,7 @@
 # Build, and with -Port COMx also flash. Example: .\build.ps1 -Port COM7
 # The first flash needs the BOOT button held; after that, updates go over Wi-Fi at http://192.168.4.1/update (or gr50.local).
 param([string]$Port = "")
+$env:PATH = "C:\Windows\System32\WindowsPowerShell\v1.0;" + $env:PATH
 $fqbn = "esp32:esp32:esp32s3:FlashSize=16M,PSRAM=opi,PartitionScheme=custom,CDCOnBoot=cdc,LoopCore=0,EventsCore=0"
 $out = Join-Path $PSScriptRoot "..\build"
 arduino-cli compile -b $fqbn --warnings default --build-property upload.maximum_size=4194304 --build-property compiler.optimization_flags=-O2 --output-dir $out $PSScriptRoot
