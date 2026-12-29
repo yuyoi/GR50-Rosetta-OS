@@ -1,0 +1,23 @@
+# No Roland ROM, dump, build, manual or service data in here. Ever.
+/dumps/
+/build_rom/
+/backups/
+/firmware/build/
+/firmware/build_next/
+/firmware/*/build/
+/firmware/gr50_panel_next/presets.h
+/sounds/*
+!/sounds/check_wet.npz
+/patches/*
+!/patches/our_six_guitars.syx
+/samples/*
+!/samples/set1/
+!/samples/CREDITS.txt
+__pycache__/
+*.bin
+*.elf
+*.map
+*.exe
+*.dll
+*.zip
+*.pdf

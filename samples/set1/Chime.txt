@@ -1,0 +1,1 @@
+Chime,samples/set1/Chime.wav,61.9769

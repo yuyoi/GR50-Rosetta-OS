@@ -1,0 +1,5 @@
+Guitar recordings: Guitar-TECHS (player 1), CC BY 4.0, https://zenodo.org/records/14963133
+Hegel Emmanuel Pedroza Villalobos, Termeh Taheri, Wallace Abreu, Ryan Corey, Iran R. Roman.
+Changed by us: cut, driven, looped, turned into 32 kHz waves for the GR-50 (samples/set1).
+sounds/check_wet.npz is one of those waves played by a real GR-50.
+These files stay under CC BY 4.0, not under the MIT licence of the code.

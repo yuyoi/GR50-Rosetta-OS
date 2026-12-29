@@ -1,0 +1,1 @@
+VibHigh,samples/set1/VibHigh.wav,71.4494,loop
