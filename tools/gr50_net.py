@@ -2,7 +2,7 @@
    python -I tools/gr50_net.py save  LIKE.syx OUT.syx     read every place that LIKE.syx would write, keep it as OUT.syx
    python -I tools/gr50_net.py load  IN.syx               send it
    python -I tools/gr50_net.py check IN.syx               read back and compare"""
-import sys, time, json, urllib.request, uuid
+import sys, time, json, urllib.request, urllib.error, uuid
 U = 'http://gr50.local'
 def get(p):
     for k in range(5):
@@ -13,7 +13,11 @@ def get(p):
 def post(b, gap=60):
     m = uuid.uuid4().hex; body = (f'--{m}\r\nContent-Disposition: form-data; name="f"; filename="a.syx"\r\nContent-Type: application/octet-stream\r\n\r\n').encode() + b + f'\r\n--{m}--\r\n'.encode()
     q = urllib.request.Request(f'{U}/midi?gap={gap}', data=body, headers={'X-Rosetta': '1', 'Content-Type': f'multipart/form-data; boundary={m}'})
-    return urllib.request.urlopen(q, timeout=10).read().decode()
+    for k in range(60):                                                   # 409 = the ESP is still sending the last one: wait and try again
+        try: return urllib.request.urlopen(q, timeout=10).read().decode()
+        except urllib.error.HTTPError as e:
+            if e.code != 409 or k == 59: raise
+            time.sleep(.1)
 def split(b):
     o, i = [], 0
     while (i := b.find(b'\xf0', i)) >= 0:
@@ -44,6 +48,24 @@ def ask(todo, batch=8):                                                # {(place
         if not left: break
         time.sleep(.15)
     return done
+def blocks(f): return [(a, bytes(d)) for a, d in places(f)]
+def same(want): r = ask([(a, len(d)) for a, d in want]); return [(a, d) for a, d in want if r.get((a, len(d))) != d]
+def write(want):
+    bad = want
+    for go in range(4):
+        for k in range(0, len(bad), 3): b = bad[k:k + 3]; post(b''.join(frame(0x12, tri(a) + d) for a, d in b), 70); time.sleep(.15 + sum(len(d) + 10 for _, d in b) * .00032 + .075 * len(b))
+        time.sleep(.3); bad = same(bad)
+        if not bad: return True
+    print('NOT RIGHT in', len(bad), 'places'); return False
+def choose(n, secs=12):                                       # asks until the screen of the GR-50 shows the patch. The panel says "not yet" (409) right after power on, and waits while strings ring
+    want = 'I-%d%d' % (n // 8 + 1, n % 8 + 1); t = time.time(); asked = 0
+    while time.time() - t < secs:
+        try:
+            if json.loads(urllib.request.urlopen(U + '/s', timeout=3).read())['a'].replace('*', '-').endswith(want): return print('on the screen:', want) or True
+            if time.time() - asked > 3: urllib.request.urlopen(urllib.request.Request(f'{U}/pc?n={n}', data=b'', headers={'X-Rosetta': '1'}), timeout=5).read(); asked = time.time()
+        except OSError: pass
+        time.sleep(.3)
+    print('the patches are in, but', want, 'did not come up by itself: pick it on the GR-50'); return False
 def main():
     what, f = sys.argv[1:3]; p = places(f); print(len(p), 'places,', sum(len(d) for _, d in p), 'bytes of data', flush=True)
     if what == 'load':

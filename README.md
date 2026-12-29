@@ -18,6 +18,12 @@ or builds, share this repo.
 ![Inside the Roland GR-50: Rosetta chips with labels, ESP32-S3, antenna and wiring](docs/roland-gr-50-rosetta-inside.jpg)
 *Inside: our OS, wave and effects chips with their labels, the ESP32-S3 in the middle, the antenna through the back.*
 
+## SAM: drop in a sound, play it on the guitar
+
+[![Five sounds, the real one above, the Roland GR-50 below](docs/sam-roland-gr-50.png)](https://cdn.jsdelivr.net/gh/yuyoi/GR50-Rosetta-OS@main/docs/sam-roland-gr-50.mp4)
+
+**[Watch and listen (14 seconds)](https://cdn.jsdelivr.net/gh/yuyoi/GR50-Rosetta-OS@main/docs/sam-roland-gr-50.mp4)**: a seagull and four guitar sounds, each real first, then the GR-50. SAM Drop rebuilds a sound from up to four small waves in the chip and puts it in the synth as a normal patch. [How to use it](docs/SAM_DROP.md)
+
 ## Read this first
 
 - **Only OS version 1.10 (Nov. 30, 1988) works.** The builder stops on any other version. 1.14 gave broken letters on the screen of our older board.
@@ -40,6 +46,8 @@ or builds, share this repo.
 | Effects chip v3: filter, hall, delay, lo-fi / drive, flanger, Juno | **real unit**. Drive and delay are played in, the others not judged by ear yet |
 | Full wet mod: two resistor legs, effect without the clean sound under it | **real unit**, measured |
 | Effects chip v4: 40 new effects, amps, fuzzes, feedback, drones, gated and backwards reverb | PC only ([the list](docs/EFFECTS.md)) |
+| [SAM Drop](docs/SAM_DROP.md): any sound file becomes a patch | sounds on the **real unit**, with a chip we can't share. The page runs against the emulator |
+| Free SAM wave chip, learned from formulas only | PC only, not burned |
 | GR-300 style glide | not started |
 
 ## Build the OS
@@ -54,7 +62,7 @@ Going back is putting your own two chips in again.
 
 ## Guitar waves (needs sockets)
 
-Our nine waves go in the A socket, IC25. **Roland's drums live there and go away.** The chip in the B socket stays Roland's.
+Our nine waves go in the A socket, IC25. **Roland's drums live there and go away.** The chip in the B socket stays Roland's, unless you want [SAM](docs/SAM_DROP.md).
 
 1. `SET=set1 python tools/guitar_table.py` writes `build_rom/A_guitar_set1.bin` for a W27E040 / 27C040. Tie pin 1 to pin 32 (+5 V).
 2. `SET=set1 python tools/build_rosetta.py` builds the OS with the matching wave list. Chip and OS belong together.
@@ -100,6 +108,6 @@ An ESP32-S3 N16R8, a 2.79" 428x142 NV3007 screen and four wires to the board. Wi
 
 ## More
 
-[Hardware, chips, wiring, memory map](docs/HARDWARE.md) · [How the notes got faster](docs/FAST_START.md) · [Effects v4](docs/EFFECTS.md) · [Third party](THIRD_PARTY.md)
+[Hardware, chips, wiring, memory map](docs/HARDWARE.md) · [How the notes got faster](docs/FAST_START.md) · [Effects v4](docs/EFFECTS.md) · [SAM Drop](docs/SAM_DROP.md) · [Third party](THIRD_PARTY.md)
 
 Other synths with the same treatment: [Rosetta OS hub](https://yuyoi.github.io/). MIT licence, free, not for sale.
