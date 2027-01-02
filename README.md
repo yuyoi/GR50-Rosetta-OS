@@ -1,3 +1,5 @@
+<p align="center"><a href="https://yuyoi.github.io/"><img src="https://yuyoi.github.io/img/rosetta-os-banner.png" width="100%" alt="Rosetta OS, new firmware for old gear: pixel art of the Hex Girl in a dragon hoodie"></a></p>
+
 # GR-50 Rosetta OS: the Roland GR-50 guitar synth mod (custom firmware, faster tracking, own guitar waves, colour screen)
 
 **Roland GR-50 / GR50** guitar synth from 1989 with new code in its program chips. Notes start sooner, a low B in drop B finally
